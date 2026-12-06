@@ -63,7 +63,6 @@ const DOC_CATEGORIES = [
 ];
 
 const STORE_KEY = 'tars_portal_v3';
-const USER_KEY = 'tars_portal_v3_user';
 
 // ---------------------------------------------------------------------------
 // YARDIMCILAR
@@ -155,31 +154,11 @@ function log(text, icon) {
 }
 
 // ---------------------------------------------------------------------------
-// GİRİŞ (kimlik seçimi)
+// KULLANICI: portal sadece kaptan içindir
 // ---------------------------------------------------------------------------
-function initAuth() {
-    const sel = $('localMemberSelect');
-    sel.innerHTML = DEPARTMENTS.filter((d) => TEAM.some((m) => m.dept === d.key)).map((d) =>
-        `<optgroup label="${esc(d.label)}">${TEAM.filter((m) => m.dept === d.key).map((m) => `<option value="${m.id}">${esc(m.name)} — ${esc(m.role)}</option>`).join('')}</optgroup>`
-    ).join('');
-    $('localLoginBtn').addEventListener('click', () => {
-        me = memberById(sel.value);
-        localStorage.setItem(USER_KEY, me.id);
-        enterApp();
-    });
-    $('logoutBtn').addEventListener('click', () => {
-        localStorage.removeItem(USER_KEY);
-        me = null;
-        $('portalMainApp').hidden = true;
-        $('authScreen').classList.remove('hidden');
-    });
-    me = memberById(localStorage.getItem(USER_KEY));
-    if (me) enterApp();
-}
+const OWNER_ID = 'eray';
 
 function enterApp() {
-    $('authScreen').classList.add('hidden');
-    $('portalMainApp').hidden = false;
     $('currentUserAvatar').textContent = me.name.charAt(0);
     $('currentUserName').textContent = me.name;
     $('currentUserRole').textContent = me.role;
@@ -688,7 +667,8 @@ document.addEventListener('DOMContentLoaded', () => {
     load();
     fillSelects();
     bindEvents();
-    initAuth();
+    me = memberById(OWNER_ID);
+    enterApp();
     const hash = location.hash.slice(1);
     if (hash && $('tab-' + hash)) switchTab(hash);
 });

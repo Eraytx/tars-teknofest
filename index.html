@@ -13,27 +13,8 @@
 </head>
 <body>
 
-<!-- ============ GİRİŞ ============ -->
-<div class="auth-wrapper" id="authScreen">
-    <div class="auth-card">
-        <div class="auth-header">
-            <div class="logo auth-logo">TARS<span>_</span></div>
-            <div class="auth-badge">TEKNOFEST 2027 • İKA TAKIM PORTALI</div>
-            <h2 class="auth-title">GİRİŞ YAP</h2>
-            <p class="auth-desc">Portalı kim olarak kullanacağını seç. Veriler bu tarayıcıda saklanır.</p>
-        </div>
-        <div class="auth-form">
-            <div class="form-group">
-                <label for="localMemberSelect"><i class="fa-solid fa-user"></i> KİMSİN?</label>
-                <select id="localMemberSelect" class="form-control"></select>
-            </div>
-            <button type="button" class="btn-primary auth-submit-btn" id="localLoginBtn">DEVAM ET <i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-    </div>
-</div>
-
 <!-- ============ ANA UYGULAMA ============ -->
-<div class="portal-main-app" id="portalMainApp" hidden>
+<div class="portal-main-app" id="portalMainApp">
     <header class="portal-navbar">
         <div class="portal-nav-container">
             <div class="nav-left">
@@ -62,7 +43,6 @@
                     <button type="button" class="btn-icon" id="importBtn" title="Yedekten geri yükle"><i class="fa-solid fa-upload"></i></button>
                     <input type="file" id="importFileInput" accept="application/json,.json" hidden>
                 </div>
-                <button type="button" class="btn-logout" id="logoutBtn" title="Kullanıcı değiştir"><i class="fa-solid fa-power-off"></i></button>
             </div>
         </div>
     </header>
