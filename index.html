@@ -3,674 +3,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TARS UGV | Takım İçi Görev, Doküman ve Süreç Portalı</title>
-    
-    <!-- Google Fonts & FontAwesome -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>TARS UGV | Takım Portalı</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link rel="stylesheet" href="style.css?v=portal_v2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
-<body class="portal-body">
+<body>
 
-    <!-- ==================================================== -->
-    <!-- 1. GİRİŞ (LOGIN) EKRANI                              -->
-    <!-- ==================================================== -->
-    <div class="auth-wrapper" id="authScreen">
-        <div class="auth-card">
-            <div class="auth-header">
-                <div class="logo auth-logo">TARS<span>_</span></div>
-                <div class="auth-badge">TEKNOFEST 2027 • UGV TAKIM PORTALI</div>
-                <h2 class="auth-title">SİSTEME GİRİŞ YAP</h2>
-                <p class="auth-desc">Görevlerinizi takip etmek, teknik çizim ve rapor yüklemek için yetkili hesabınızla giriş yapınız.</p>
+<!-- ============ GİRİŞ ============ -->
+<div class="auth-wrapper" id="authScreen">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="logo auth-logo">TARS<span>_</span></div>
+            <div class="auth-badge">TEKNOFEST 2027 • İKA TAKIM PORTALI</div>
+            <h2 class="auth-title">GİRİŞ YAP</h2>
+            <p class="auth-desc">Portalı kim olarak kullanacağını seç. Veriler bu tarayıcıda saklanır.</p>
+        </div>
+        <div class="auth-form">
+            <div class="form-group">
+                <label for="localMemberSelect"><i class="fa-solid fa-user"></i> KİMSİN?</label>
+                <select id="localMemberSelect" class="form-control"></select>
             </div>
-
-            <form id="loginForm" class="auth-form">
-                <div class="form-group">
-                    <label for="username"><i class="fa-solid fa-user"></i> KULLANICI ADI VEYA E-POSTA</label>
-                    <input type="text" id="username" class="form-control" required placeholder="Örn: kaptan, mekanik, yazilim...">
-                </div>
-
-                <div class="form-group">
-                    <label for="password"><i class="fa-solid fa-lock"></i> ŞİFRE</label>
-                    <div class="password-input-wrap">
-                        <input type="password" id="password" class="form-control" required placeholder="••••••••">
-                        <button type="button" class="toggle-pwd-btn" id="togglePwdBtn" title="Şifreyi Göster">
-                            <i class="fa-solid fa-eye"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="auth-error-msg" id="loginErrorMsg">
-                    <i class="fa-solid fa-triangle-exclamation"></i> Kullanıcı adı veya şifre hatalı!
-                </div>
-
-                <button type="submit" class="btn-primary auth-submit-btn" id="loginSubmitBtn">
-                    GİRİŞ YAP <i class="fa-solid fa-arrow-right-to-bracket"></i>
-                </button>
-            </form>
-
-            <!-- Hızlı Giriş Demo Rozetleri -->
-            <div class="quick-login-section">
-                <div class="quick-login-title">HIZLI EKİP GİRİŞİ (1 TIKLA SEÇ)</div>
-                <div class="quick-login-grid">
-                    <button type="button" class="quick-user-btn" data-user="kaptan" data-pass="tars2027">
-                        <span class="user-role-badge badge-kaptan">KAPTAN</span>
-                        <span class="user-name">Eray (Kaptan)</span>
-                        <span class="user-hint">Şifre: tars2027</span>
-                    </button>
-                    <button type="button" class="quick-user-btn" data-user="mekanik" data-pass="tars2027">
-                        <span class="user-role-badge badge-mekanik">MEKANİK</span>
-                        <span class="user-name">Mekanik Lideri</span>
-                        <span class="user-hint">Şifre: tars2027</span>
-                    </button>
-                    <button type="button" class="quick-user-btn" data-user="elektronik" data-pass="tars2027">
-                        <span class="user-role-badge badge-elektronik">AVİYONİK</span>
-                        <span class="user-name">Donanım Lideri</span>
-                        <span class="user-hint">Şifre: tars2027</span>
-                    </button>
-                    <button type="button" class="quick-user-btn" data-user="yazilim" data-pass="tars2027">
-                        <span class="user-role-badge badge-yazilim">YAZILIM</span>
-                        <span class="user-name">Otonomi Lideri</span>
-                        <span class="user-hint">Şifre: tars2027</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="auth-footer-notes">
-                <span><i class="fa-solid fa-shield-halved"></i> 256-Bit UGV Veri Şifreleme</span>
-                <span>•</span>
-                <span>TEKNOFEST 2027 AR-GE</span>
-            </div>
+            <button type="button" class="btn-primary auth-submit-btn" id="localLoginBtn">DEVAM ET <i class="fa-solid fa-arrow-right"></i></button>
         </div>
     </div>
+</div>
 
-
-    <!-- ==================================================== -->
-    <!-- 2. ANA PORTAL UYGULAMA PANELİ (GİRİŞ YAPILINCA)      -->
-    <!-- ==================================================== -->
-    <div class="portal-main-app" id="portalMainApp">
-
-        <!-- Üst HUD Navigasyon Çubuğu -->
-        <header class="portal-navbar">
-            <div class="portal-nav-container">
-                <div class="nav-left">
-                    <div class="logo portal-logo">TARS<span>_</span></div>
-                    <div class="system-status-indicator">
-                        <span class="status-pulse-dot"></span>
-                        <span class="status-text">SİSTEM ÇEVRİMİÇİ • UGV PORTAL V2.0</span>
-                    </div>
-                </div>
-
-                <!-- Navigasyon Sekmeleri -->
-                <nav class="portal-tabs-nav">
-                    <button type="button" class="portal-tab-btn active" data-tab="dashboard">
-                        <i class="fa-solid fa-chart-pie"></i> GENEL BAKIŞ
-                    </button>
-                    <button type="button" class="portal-tab-btn" data-tab="tasks">
-                        <i class="fa-solid fa-list-check"></i> GÖREV TAKİBİ
-                        <span class="tab-badge" id="activeTasksCount">8</span>
-                    </button>
-                    <button type="button" class="portal-tab-btn" data-tab="documents">
-                        <i class="fa-solid fa-folder-open"></i> DOKÜMANLAR
-                        <span class="tab-badge" id="docsCount">6</span>
-                    </button>
-                    <button type="button" class="portal-tab-btn" data-tab="timeline">
-                        <i class="fa-solid fa-timeline"></i> ZAMAN ÇİZELGESİ
-                    </button>
-                    <button type="button" class="portal-tab-btn" data-tab="bulletin">
-                        <i class="fa-solid fa-bullhorn"></i> DUYURULAR
-                    </button>
-                </nav>
-
-                <!-- Sağ Kullanıcı Profili ve Çıkış -->
-                <div class="nav-right">
-                    <div class="user-profile-widget">
-                        <div class="user-avatar" id="currentUserAvatar"><i class="fa-solid fa-user-astronaut"></i></div>
-                        <div class="user-meta">
-                            <span class="user-display-name" id="currentUserName">Kaptan Eray</span>
-                            <span class="user-display-role" id="currentUserRole">Takım Kaptanı</span>
-                        </div>
-                    </div>
-                    <button type="button" class="btn-logout" id="logoutBtn" title="Oturumu Kapat">
-                        <i class="fa-solid fa-power-off"></i> <span>ÇIKIŞ</span>
-                    </button>
-                </div>
+<!-- ============ ANA UYGULAMA ============ -->
+<div class="portal-main-app" id="portalMainApp" hidden>
+    <header class="portal-navbar">
+        <div class="portal-nav-container">
+            <div class="nav-left">
+                <div class="logo portal-logo">TARS<span>_</span></div>
+                <div class="system-status-indicator"><span class="status-pulse-dot"></span><span>TEKNOFEST 2027</span></div>
             </div>
-        </header>
-
-        <!-- Ana İçerik Alanı -->
-        <main class="portal-content-wrapper">
-            <div class="container">
-
-                <!-- ============================================== -->
-                <!-- SEKME 1: GENEL BAKIŞ (DASHBOARD)               -->
-                <!-- ============================================== -->
-                <section class="portal-tab-panel active" id="tab-dashboard">
-                    <!-- Üst Bilgi Başlığı -->
-                    <div class="panel-header-banner">
-                        <div class="banner-text">
-                            <h1 class="panel-hero-title">HOŞ GELDİN, <span id="welcomeUserName">KAPTAN</span>!</h1>
-                            <p class="panel-hero-desc">TARS İnsansız Kara Aracı TEKNOFEST 2027 hazırlık süreci, görev dağılımları ve teknik dokümantasyon paneli.</p>
-                        </div>
-                        <div class="banner-actions">
-                            <button type="button" class="btn-secondary" id="btnQuickUploadDoc">
-                                <i class="fa-solid fa-cloud-arrow-up"></i> Doküman Yükle
-                            </button>
-                            <button type="button" class="btn-primary" id="btnQuickAddTask">
-                                <i class="fa-solid fa-plus"></i> Yeni Görev
-                            </button>
-                        </div>
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Menü"><i class="fa-solid fa-bars"></i></button>
+            <nav class="portal-tabs-nav" id="tabsNav">
+                <button type="button" class="portal-tab-btn active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i> GENEL BAKIŞ</button>
+                <button type="button" class="portal-tab-btn" data-tab="tasks"><i class="fa-solid fa-list-check"></i> GÖREVLER <span class="tab-badge" id="openTasksBadge">0</span></button>
+                <button type="button" class="portal-tab-btn" data-tab="team"><i class="fa-solid fa-users"></i> EKİP</button>
+                <button type="button" class="portal-tab-btn" data-tab="documents"><i class="fa-solid fa-folder-open"></i> DOKÜMANLAR</button>
+                <button type="button" class="portal-tab-btn" data-tab="timeline"><i class="fa-solid fa-timeline"></i> TAKVİM</button>
+                <button type="button" class="portal-tab-btn" data-tab="bulletin"><i class="fa-solid fa-bullhorn"></i> DUYURULAR</button>
+            </nav>
+            <div class="nav-right">
+                <div class="user-profile-widget">
+                    <div class="user-avatar" id="currentUserAvatar"></div>
+                    <div class="user-meta">
+                        <span class="user-display-name" id="currentUserName"></span>
+                        <span class="user-display-role" id="currentUserRole"></span>
                     </div>
-
-                    <!-- İstatistik & Sayaç Kartları Grid -->
-                    <div class="dashboard-stats-grid">
-                        <!-- Geri Sayım Kartı -->
-                        <div class="stat-card countdown-card">
-                            <div class="stat-icon-wrap"><i class="fa-solid fa-stopwatch"></i></div>
-                            <div class="stat-info">
-                                <span class="stat-label">TEKNOFEST 2027 FİNALİ</span>
-                                <div class="countdown-digits" id="finalCountdown">
-                                    <span id="daysLeft">--</span> <small>GÜN KALDI</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Genel İlerleme Kartı -->
-                        <div class="stat-card">
-                            <div class="stat-icon-wrap"><i class="fa-solid fa-bars-progress"></i></div>
-                            <div class="stat-info">
-                                <span class="stat-label">GENEL HAZIRLIK ORANI</span>
-                                <div class="stat-value" id="overallProgressText">%68</div>
-                                <div class="mini-progress-bar">
-                                    <div class="mini-progress-fill" style="width: 68%;"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Aktif Görev Kartı -->
-                        <div class="stat-card">
-                            <div class="stat-icon-wrap"><i class="fa-solid fa-microchip"></i></div>
-                            <div class="stat-info">
-                                <span class="stat-label">AKTİF ÇALIŞILAN GÖREV</span>
-                                <div class="stat-value" id="inProgressTasksCount">5 Görev</div>
-                                <span class="stat-subtext">3 görev incelemede</span>
-                            </div>
-                        </div>
-
-                        <!-- Yüklenen Doküman Kartı -->
-                        <div class="stat-card">
-                            <div class="stat-icon-wrap"><i class="fa-solid fa-folder-tree"></i></div>
-                            <div class="stat-info">
-                                <span class="stat-label">TEKNİK DOKÜMANLAR</span>
-                                <div class="stat-value" id="totalDocsStat">6 Dosya</div>
-                                <span class="stat-subtext">CAD, Gerber, Raporlar</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Aktif Faz & Gösterge Bölümü -->
-                    <div class="current-phase-card">
-                        <div class="phase-card-header">
-                            <div class="phase-indicator">
-                                <span class="phase-tag">MEVCUT FAZ</span>
-                                <h3>FAZ 2: Detaylı CAD Tasarımı, Şasi Mukavemet Analizi & Sensör Füzyonu</h3>
-                            </div>
-                            <span class="phase-pct">%75 TAMAMLANDI</span>
-                        </div>
-                        <div class="phase-progress-track">
-                            <div class="phase-progress-fill" style="width: 75%;"></div>
-                        </div>
-                        <div class="phase-subtargets">
-                            <div class="target-item done"><i class="fa-solid fa-circle-check"></i> Konsept Skid-Steering Mekanizması Belirlendi</div>
-                            <div class="target-item done"><i class="fa-solid fa-circle-check"></i> LiDAR & Depth Kamera Sensör Seçimleri Yapıldı</div>
-                            <div class="target-item active"><i class="fa-solid fa-spinner fa-spin"></i> Monokok Karbonfiber Şasi FEA Mukavemet Testleri</div>
-                            <div class="target-item pending"><i class="fa-regular fa-circle"></i> KTR (Kavramsal Tasarım Raporu) Final Birleştirmesi</div>
-                        </div>
-                    </div>
-
-                    <!-- Alt Grid: Son Hareketler & Yaklaşan Toplantı -->
-                    <div class="dashboard-split-grid">
-                        <!-- Son Hareketler Akışı -->
-                        <div class="content-panel-box">
-                            <div class="panel-box-header">
-                                <h3><i class="fa-solid fa-clock-rotate-left"></i> Son Takım Hareketleri</h3>
-                                <span class="badge-subtle">CANLI AKIŞ</span>
-                            </div>
-                            <div class="activity-feed" id="activityFeedList">
-                                <!-- JS ile beslenir -->
-                            </div>
-                        </div>
-
-                        <!-- Yaklaşan Toplantı & Duyuru Özeti -->
-                        <div class="content-panel-box">
-                            <div class="panel-box-header">
-                                <h3><i class="fa-solid fa-calendar-check"></i> Yaklaşan Takım Toplantısı</h3>
-                                <button type="button" class="btn-text-link" id="gotoBulletinBtn">Tümünü Gör</button>
-                            </div>
-                            <div class="featured-meeting-card">
-                                <div class="meeting-date-badge">
-                                    <span class="m-day">12</span>
-                                    <span class="m-month">KASIM</span>
-                                </div>
-                                <div class="meeting-details">
-                                    <h4>Haftalık KTR Raporu & Şasi Entegrasyon Toplantısı</h4>
-                                    <p><i class="fa-solid fa-location-dot"></i> THKÜ Teknoloji Atölyesi / Discord Ses Kanalı</p>
-                                    <p><i class="fa-regular fa-clock"></i> 19:30 - 21:00</p>
-                                    <span class="meeting-agenda-pill">Gündem: Monokok Şasi & BMS Güç Dağıtım Kartı İncelemesi</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-
-                <!-- ============================================== -->
-                <!-- SEKME 2: GÖREV YÖNETİMİ (KANBAN & LİSTE)       -->
-                <!-- ============================================== -->
-                <section class="portal-tab-panel" id="tab-tasks">
-                    <div class="section-toolbar">
-                        <div class="toolbar-left">
-                            <h2 class="section-heading"><i class="fa-solid fa-list-check"></i> TAKIM GÖREV TAKİBİ</h2>
-                            <p class="section-subtext">Departmanlara atanan iş paketlerini, ilerleme durumlarını takip edin ve güncelleyin.</p>
-                        </div>
-                        <div class="toolbar-right">
-                            <!-- Departman Filtresi -->
-                            <div class="filter-group">
-                                <label><i class="fa-solid fa-filter"></i> DEPARTMAN:</label>
-                                <select id="taskDeptFilter" class="toolbar-select">
-                                    <option value="all">Tüm Departmanlar</option>
-                                    <option value="Mekanik">Mekanik & Şasi</option>
-                                    <option value="Elektronik">Aviyonik & Güç</option>
-                                    <option value="Yazılım">Otonomi & Yazılım</option>
-                                    <option value="Yönetim">Yönetim & KTR</option>
-                                </select>
-                            </div>
-                            <button type="button" class="btn-primary" id="openAddTaskModalBtn">
-                                <i class="fa-solid fa-plus"></i> Yeni Görev Ekle
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Kanban Panosu -->
-                    <div class="kanban-board">
-                        <!-- Sütun 1: Yapılacak -->
-                        <div class="kanban-column" id="col-todo">
-                            <div class="column-header">
-                                <div class="col-title"><span class="col-dot dot-todo"></span> YAPILACAK</div>
-                                <span class="col-count" id="count-todo">0</span>
-                            </div>
-                            <div class="kanban-cards-container" data-status="todo" id="cards-todo"></div>
-                        </div>
-
-                        <!-- Sütun 2: Devam Ediyor -->
-                        <div class="kanban-column" id="col-in_progress">
-                            <div class="column-header">
-                                <div class="col-title"><span class="col-dot dot-progress"></span> DEVAM EDİYOR</div>
-                                <span class="col-count" id="count-in_progress">0</span>
-                            </div>
-                            <div class="kanban-cards-container" data-status="in_progress" id="cards-in_progress"></div>
-                        </div>
-
-                        <!-- Sütun 3: İncelemede / Test -->
-                        <div class="kanban-column" id="col-review">
-                            <div class="column-header">
-                                <div class="col-title"><span class="col-dot dot-review"></span> İNCELEME & TEST</div>
-                                <span class="col-count" id="count-review">0</span>
-                            </div>
-                            <div class="kanban-cards-container" data-status="review" id="cards-review"></div>
-                        </div>
-
-                        <!-- Sütun 4: Tamamlandı -->
-                        <div class="kanban-column" id="col-done">
-                            <div class="column-header">
-                                <div class="col-title"><span class="col-dot dot-done"></span> TAMAMLANDI</div>
-                                <span class="col-count" id="count-done">0</span>
-                            </div>
-                            <div class="kanban-cards-container" data-status="done" id="cards-done"></div>
-                        </div>
-                    </div>
-                </section>
-
-
-                <!-- ============================================== -->
-                <!-- SEKME 3: DOKÜMAN & DOSYA YÜKLEME MERKEZİ       -->
-                <!-- ============================================== -->
-                <section class="portal-tab-panel" id="tab-documents">
-                    <div class="section-toolbar">
-                        <div class="toolbar-left">
-                            <h2 class="section-heading"><i class="fa-solid fa-folder-open"></i> DOKÜMAN & RAPOR MERKEZİ</h2>
-                            <p class="section-subtext">CAD modelleri, PCB şematikleri, şartnameler ve KTR/DTR raporlarını paylaşın ve indirin.</p>
-                        </div>
-                        <div class="toolbar-right">
-                            <button type="button" class="btn-primary" id="openUploadDocModalBtn">
-                                <i class="fa-solid fa-cloud-arrow-up"></i> Yeni Doküman Yükle
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Doküman Kategori Filtre Butonları -->
-                    <div class="doc-categories-bar">
-                        <button type="button" class="doc-cat-btn active" data-cat="all">Tüm Dokümanlar (<span id="catCountAll">0</span>)</button>
-                        <button type="button" class="doc-cat-btn" data-cat="Rapor">Raporlar & Şartnameler</button>
-                        <button type="button" class="doc-cat-btn" data-cat="CAD">CAD & 3D Tasarım (.step / .stl)</button>
-                        <button type="button" class="doc-cat-btn" data-cat="Elektronik">PCB & Donanım Şematiği</button>
-                        <button type="button" class="doc-cat-btn" data-cat="Yazılım">Yazılım & Konfigürasyon</button>
-                    </div>
-
-                    <!-- Dokümanlar Tablosu / Listesi -->
-                    <div class="documents-table-wrapper">
-                        <table class="documents-table">
-                            <thead>
-                                <tr>
-                                    <th>DOSYA ADI & AÇIKLAMA</th>
-                                    <th>KATEGORİ</th>
-                                    <th>YÜKLEYEN ÜYE</th>
-                                    <th>BOYUT</th>
-                                    <th>YÜKLEME TARİHİ</th>
-                                    <th style="text-align: right;">İŞLEM</th>
-                                </tr>
-                            </thead>
-                            <tbody id="documentsTableBody">
-                                <!-- JS ile render edilir -->
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-
-
-                <!-- ============================================== -->
-                <!-- SEKME 4: ZAMAN ÇİZELGESİ & YOL HARİTASI        -->
-                <!-- ============================================== -->
-                <section class="portal-tab-panel" id="tab-timeline">
-                    <div class="section-toolbar">
-                        <div class="toolbar-left">
-                            <h2 class="section-heading"><i class="fa-solid fa-timeline"></i> TEKNOFEST 2027 PROJE YOL HARİTASI</h2>
-                            <p class="section-subtext">Kavramsal tasarımdan atölye imalatına ve final yarışmasına kadar resmi yarışma takvimi.</p>
-                        </div>
-                    </div>
-
-                    <!-- Cyber Yol Haritası Kartları -->
-                    <div class="timeline-container">
-                        <!-- Aşama 1 -->
-                        <div class="timeline-node completed">
-                            <div class="timeline-marker"><i class="fa-solid fa-check"></i></div>
-                            <div class="timeline-content">
-                                <div class="node-meta">
-                                    <span class="node-phase">FAZ 1</span>
-                                    <span class="node-status-badge badge-done">TAMAMLANDI</span>
-                                    <span class="node-date">Eylül - Ekim 2026</span>
-                                </div>
-                                <h3 class="node-title">Takım Kurulumu & Kavramsal Ön Tasarım</h3>
-                                <p class="node-desc">Departman kadrolarının oluşturulması, TEKNOFEST İKA şartname analizi, palet ve süspansiyon sistemleri ön kararları.</p>
-                            </div>
-                        </div>
-
-                        <!-- Aşama 2 -->
-                        <div class="timeline-node active">
-                            <div class="timeline-marker"><i class="fa-solid fa-gear fa-spin"></i></div>
-                            <div class="timeline-content">
-                                <div class="node-meta">
-                                    <span class="node-phase">FAZ 2</span>
-                                    <span class="node-status-badge badge-active">ŞU ANKİ AŞAMA (%75)</span>
-                                    <span class="node-date">Kasım - Aralık 2026</span>
-                                </div>
-                                <h3 class="node-title">3D CAD Tasarımı, Mukavemet Analizleri & Sensör Füzyonu</h3>
-                                <p class="node-desc">Monokok şasi mukavemet analizleri, diferansiyel dişli hesapları, LiDAR/Derinlik kamerası görüş açısı simülasyonları ve ROS2 Nav2 haritalama testleri.</p>
-                            </div>
-                        </div>
-
-                        <!-- Aşama 3 -->
-                        <div class="timeline-node critical">
-                            <div class="timeline-marker"><i class="fa-solid fa-file-signature"></i></div>
-                            <div class="timeline-content">
-                                <div class="node-meta">
-                                    <span class="node-phase">FAZ 3</span>
-                                    <span class="node-status-badge badge-critical">KRİTİK MİLAT</span>
-                                    <span class="node-date">15 Ocak 2027</span>
-                                </div>
-                                <h3 class="node-title">Kavramsal Tasarım Raporu (KTR) Teslimi</h3>
-                                <p class="node-desc">Resmi TEKNOFEST değerlendirme heyetine sunulacak detaylı KTR dokümanının yazımı ve sisteme yüklenmesi.</p>
-                            </div>
-                        </div>
-
-                        <!-- Aşama 4 -->
-                        <div class="timeline-node upcoming">
-                            <div class="timeline-marker"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-                            <div class="timeline-content">
-                                <div class="node-meta">
-                                    <span class="node-phase">FAZ 4</span>
-                                    <span class="node-status-badge badge-pending">YAKLAŞAN</span>
-                                    <span class="node-date">Şubat - Mart 2027</span>
-                                </div>
-                                <h3 class="node-title">Atölye İmalatı & Şasi Montajı</h3>
-                                <p class="node-desc">CNC freze ve 3D karbonfiber prototipleme ile gövde üretimi, palet montajı ve motor sürücü entegrasyonu.</p>
-                            </div>
-                        </div>
-
-                        <!-- Aşama 5 -->
-                        <div class="timeline-node upcoming">
-                            <div class="timeline-marker"><i class="fa-solid fa-bolt"></i></div>
-                            <div class="timeline-content">
-                                <div class="node-meta">
-                                    <span class="node-phase">FAZ 5</span>
-                                    <span class="node-status-badge badge-pending">YAKLAŞAN</span>
-                                    <span class="node-date">Nisan - Mayıs 2027</span>
-                                </div>
-                                <h3 class="node-title">Aviyonik Entegrasyonu & Saha Testleri</h3>
-                                <p class="node-desc">BMS batarya yönetim sistemi testi, telemetri haberleşmesi ve zorlu arazi test sürüşleri.</p>
-                            </div>
-                        </div>
-
-                        <!-- Aşama 6 -->
-                        <div class="timeline-node upcoming">
-                            <div class="timeline-marker"><i class="fa-solid fa-flag-checkered"></i></div>
-                            <div class="timeline-content">
-                                <div class="node-meta">
-                                    <span class="node-phase">FAZ 6</span>
-                                    <span class="node-status-badge badge-trophy">FİNAL</span>
-                                    <span class="node-date">Ağustos 2027</span>
-                                </div>
-                                <h3 class="node-title">TEKNOFEST 2027 İKA Final Yarışması</h3>
-                                <p class="node-desc">Otonom engel aşma, mağara/tünel keşfi ve hedef imha görevlerinin gerçekleştirileceği final sahası.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-
-                <!-- ============================================== -->
-                <!-- SEKME 5: DUYURULAR & TOPLANTI TAKVİMİ          -->
-                <!-- ============================================== -->
-                <section class="portal-tab-panel" id="tab-bulletin">
-                    <div class="section-toolbar">
-                        <div class="toolbar-left">
-                            <h2 class="section-heading"><i class="fa-solid fa-bullhorn"></i> DUYURULAR & TOPLANTI TAKVİMİ</h2>
-                            <p class="section-subtext">Takım içi kritik bilgilendirmeler, haftalık atölye saatleri ve online toplantı linkleri.</p>
-                        </div>
-                        <div class="toolbar-right">
-                            <button type="button" class="btn-primary" id="openAddAnnouncementModalBtn">
-                                <i class="fa-solid fa-plus"></i> Yeni Duyuru Yayınla
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="announcements-grid" id="announcementsList">
-                        <!-- JS ile render edilir -->
-                    </div>
-                </section>
-
+                </div>
+                <div class="data-menu">
+                    <button type="button" class="btn-icon" id="exportBtn" title="Verileri yedekle (JSON indir)"><i class="fa-solid fa-download"></i></button>
+                    <button type="button" class="btn-icon" id="importBtn" title="Yedekten geri yükle"><i class="fa-solid fa-upload"></i></button>
+                    <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+                </div>
+                <button type="button" class="btn-logout" id="logoutBtn" title="Kullanıcı değiştir"><i class="fa-solid fa-power-off"></i></button>
             </div>
-        </main>
-    </div>
-
-
-    <!-- ==================================================== -->
-    <!-- MODALLAR                                             -->
-    <!-- ==================================================== -->
-
-    <!-- 1. YENİ GÖREV EKLEME MODALI -->
-    <div class="modal-overlay" id="addTaskModal">
-        <div class="modal-content portal-modal-box">
-            <div class="modal-header">
-                <h3><i class="fa-solid fa-thumbtack"></i> YENİ İŞ PAKETİ / GÖREV OLUŞTUR</h3>
-                <button type="button" class="close-modal-btn" data-close="addTaskModal">&times;</button>
-            </div>
-            <form id="newTaskForm" class="modal-form">
-                <div class="form-group">
-                    <label for="taskTitle">GÖREV BAŞLIĞI <span class="req">*</span></label>
-                    <input type="text" id="taskTitle" class="form-control" required placeholder="Örn: Monokok Şasi Mukavemet FEA Analizi">
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="taskDept">DEPARTMAN <span class="req">*</span></label>
-                        <select id="taskDept" class="form-control" required>
-                            <option value="Mekanik">Mekanik & Tasarım</option>
-                            <option value="Elektronik">Aviyonik & Güç</option>
-                            <option value="Yazılım">Otonomi & Yazılım</option>
-                            <option value="Yönetim">Yönetim & Raporlama</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="taskPriority">ÖNCELİK <span class="req">*</span></label>
-                        <select id="taskPriority" class="form-control" required>
-                            <option value="Kritik">Kritik (Acil)</option>
-                            <option value="Yüksek">Yüksek</option>
-                            <option value="Normal" selected>Normal</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="taskAssignee">ATANAN KİŞİ <span class="req">*</span></label>
-                        <input type="text" id="taskAssignee" class="form-control" required placeholder="Örn: Mekanik Ekibi / Ahmet">
-                    </div>
-                    <div class="form-group">
-                        <label for="taskDueDate">BİTİŞ TARİHİ <span class="req">*</span></label>
-                        <input type="date" id="taskDueDate" class="form-control" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="taskDesc">AÇIKLAMA & KAPSAM</label>
-                    <textarea id="taskDesc" class="form-control" placeholder="Görev detayları, gereken yazılımlar ve teslim kriterleri..."></textarea>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="btn-secondary" data-close="addTaskModal">İPTAL</button>
-                    <button type="submit" class="btn-primary">GÖREVİ KAYDET <i class="fa-solid fa-check"></i></button>
-                </div>
-            </form>
         </div>
-    </div>
+    </header>
 
+    <main class="portal-content-wrapper">
+        <div class="container">
 
-    <!-- 2. YENİ DOKÜMAN YÜKLEME MODALI -->
-    <div class="modal-overlay" id="uploadDocModal">
-        <div class="modal-content portal-modal-box">
-            <div class="modal-header">
-                <h3><i class="fa-solid fa-cloud-arrow-up"></i> TEKNİK DOKÜMAN & DOSYA YÜKLE</h3>
-                <button type="button" class="close-modal-btn" data-close="uploadDocModal">&times;</button>
-            </div>
-            <form id="newDocForm" class="modal-form">
-                <div class="form-group">
-                    <label for="docTitle">DOKÜMAN ADI / BAŞLIĞI <span class="req">*</span></label>
-                    <input type="text" id="docTitle" class="form-control" required placeholder="Örn: TARS_Monokok_Sasi_v3.step">
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="docCategory">KATEGORİ <span class="req">*</span></label>
-                        <select id="docCategory" class="form-control" required>
-                            <option value="CAD">CAD & 3D Tasarım (.step, .stl)</option>
-                            <option value="Rapor">Rapor & Şartname (.pdf)</option>
-                            <option value="Elektronik">PCB & Donanım Şematiği (.gerber, .zip)</option>
-                            <option value="Yazılım">Yazılım & Konfigürasyon (.yaml, .py, .cpp)</option>
-                        </select>
+            <!-- GENEL BAKIŞ -->
+            <section class="portal-tab-panel active" id="tab-dashboard">
+                <div class="panel-header-banner">
+                    <div>
+                        <h1 class="panel-hero-title">HOŞ GELDİN, <span id="welcomeUserName"></span></h1>
+                        <p class="panel-hero-desc">TARS İnsansız Kara Aracı • TEKNOFEST 2027 hazırlık paneli</p>
                     </div>
-                    <div class="form-group">
-                        <label for="docFileSize">DOSYA BOYUTU</label>
-                        <input type="text" id="docFileSize" class="form-control" placeholder="Örn: 18.5 MB">
+                    <div class="banner-actions">
+                        <button type="button" class="btn-secondary" data-open="doc"><i class="fa-solid fa-link"></i> Doküman Ekle</button>
+                        <button type="button" class="btn-primary" data-open="task"><i class="fa-solid fa-plus"></i> Yeni Görev</button>
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="docNotes">DOKÜMAN AÇIKLAMASI & REVİZYON NOTU</label>
-                    <input type="text" id="docNotes" class="form-control" placeholder="Örn: Motor yatakları 2mm genişletildi, revize model.">
-                </div>
-
-                <!-- Simüle Edilen Dropzone -->
-                <div class="file-dropzone" id="fileDropzone">
-                    <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
-                    <p class="dropzone-text">Dosyanızı buraya sürükleyin veya <span>gözatın</span></p>
-                    <span class="dropzone-hint">Desteklenen: .pdf, .step, .stl, .zip, .yaml, .docx (Max 100MB)</span>
-                    <input type="file" id="realFileInput" style="display: none;">
-                    <div class="selected-file-badge" id="selectedFileBadge" style="display: none;">
-                        <i class="fa-solid fa-file"></i> <span id="selectedFileName">dosya.pdf</span>
+                <div class="dashboard-stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label" id="nextMilestoneLabel">SIRADAKİ MİLAT</span>
+                            <div class="countdown-digits"><span id="nextMilestoneDays">--</span> <small>GÜN</small></div>
+                            <span class="stat-subtext" id="nextMilestoneDate"></span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap"><i class="fa-solid fa-bars-progress"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">TAMAMLANAN GÖREV</span>
+                            <div class="stat-value" id="donePct">%0</div>
+                            <div class="mini-progress-bar"><div class="mini-progress-fill" id="donePctBar"></div></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap"><i class="fa-solid fa-user-check"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">BANA ATANAN AÇIK GÖREV</span>
+                            <div class="stat-value" id="myOpenCount">0</div>
+                            <button type="button" class="btn-text-link" id="gotoMyTasks">Görevlerime git</button>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap warn"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">GECİKEN GÖREV</span>
+                            <div class="stat-value" id="overdueCount">0</div>
+                            <span class="stat-subtext">bitiş tarihi geçmiş, tamamlanmamış</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="modal-actions">
-                    <button type="button" class="btn-secondary" data-close="uploadDocModal">İPTAL</button>
-                    <button type="submit" class="btn-primary">DOKÜMANI YAYINLA <i class="fa-solid fa-upload"></i></button>
+                <div class="current-phase-card" id="currentPhaseCard"></div>
+
+                <div class="dashboard-split-grid">
+                    <div class="content-panel-box">
+                        <div class="panel-box-header">
+                            <h3><i class="fa-solid fa-user-check"></i> Benim Görevlerim</h3>
+                        </div>
+                        <div class="mini-task-list" id="myTasksList"></div>
+                    </div>
+                    <div class="content-panel-box">
+                        <div class="panel-box-header">
+                            <h3><i class="fa-solid fa-calendar-check"></i> Yaklaşan Toplantı</h3>
+                            <button type="button" class="btn-text-link" data-goto="bulletin">Tüm duyurular</button>
+                        </div>
+                        <div id="nextMeetingBox"></div>
+                        <div class="panel-box-header mt">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> Son Hareketler</h3>
+                        </div>
+                        <div class="activity-feed" id="activityFeedList"></div>
+                    </div>
                 </div>
-            </form>
+            </section>
+
+            <!-- GÖREVLER -->
+            <section class="portal-tab-panel" id="tab-tasks">
+                <div class="section-toolbar">
+                    <div>
+                        <h2 class="section-heading"><i class="fa-solid fa-list-check"></i> GÖREV TAKİBİ</h2>
+                        <p class="section-subtext">Karta tıklayarak düzenle, okları kullanarak durumunu değiştir.</p>
+                    </div>
+                    <button type="button" class="btn-primary" data-open="task"><i class="fa-solid fa-plus"></i> Yeni Görev</button>
+                </div>
+                <div class="filters-bar">
+                    <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="taskSearch" class="toolbar-select" placeholder="Görev ara..."></div>
+                    <select id="taskDeptFilter" class="toolbar-select"><option value="all">Tüm departmanlar</option></select>
+                    <select id="taskPersonFilter" class="toolbar-select"><option value="all">Herkes</option></select>
+                    <select id="taskPriorityFilter" class="toolbar-select">
+                        <option value="all">Tüm öncelikler</option>
+                        <option value="Kritik">Kritik</option>
+                        <option value="Yüksek">Yüksek</option>
+                        <option value="Normal">Normal</option>
+                    </select>
+                    <label class="check-filter"><input type="checkbox" id="taskMineOnly"> Sadece benimkiler</label>
+                    <button type="button" class="btn-text-link" id="clearTaskFilters">Filtreleri temizle</button>
+                </div>
+                <div class="kanban-board" id="kanbanBoard"></div>
+            </section>
+
+            <!-- EKİP -->
+            <section class="portal-tab-panel" id="tab-team">
+                <div class="section-toolbar">
+                    <div>
+                        <h2 class="section-heading"><i class="fa-solid fa-users"></i> EKİP</h2>
+                        <p class="section-subtext">Departmanlar, sorumluluklar ve kişi başı açık görevler.</p>
+                    </div>
+                </div>
+                <div class="team-grid" id="teamGrid"></div>
+            </section>
+
+            <!-- DOKÜMANLAR -->
+            <section class="portal-tab-panel" id="tab-documents">
+                <div class="section-toolbar">
+                    <div>
+                        <h2 class="section-heading"><i class="fa-solid fa-folder-open"></i> DOKÜMANLAR</h2>
+                        <p class="section-subtext">CAD, PCB, yazılım ve rapor bağlantıları. Dosyalar Drive/GitHub gibi bir yerde durur, burada bağlantısı tutulur.</p>
+                    </div>
+                    <button type="button" class="btn-primary" data-open="doc"><i class="fa-solid fa-link"></i> Doküman Ekle</button>
+                </div>
+                <div class="doc-categories-bar" id="docCategoriesBar"></div>
+                <div class="documents-table-wrapper">
+                    <table class="documents-table">
+                        <thead><tr><th>DOSYA</th><th>KATEGORİ</th><th>EKLEYEN</th><th>BOYUT</th><th>TARİH</th><th class="r">İŞLEM</th></tr></thead>
+                        <tbody id="documentsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAKVİM -->
+            <section class="portal-tab-panel" id="tab-timeline">
+                <div class="section-toolbar">
+                    <div>
+                        <h2 class="section-heading"><i class="fa-solid fa-timeline"></i> YOL HARİTASI</h2>
+                        <p class="section-subtext">Durumlar bugünün tarihine göre otomatik güncellenir. Tarihler <code>app.js</code> içindeki <code>PHASES</code> listesinden gelir; resmi takvim açıklanınca oradan güncelle.</p>
+                    </div>
+                </div>
+                <div class="timeline-container" id="timelineContainer"></div>
+            </section>
+
+            <!-- DUYURULAR -->
+            <section class="portal-tab-panel" id="tab-bulletin">
+                <div class="section-toolbar">
+                    <div>
+                        <h2 class="section-heading"><i class="fa-solid fa-bullhorn"></i> DUYURULAR & TOPLANTILAR</h2>
+                        <p class="section-subtext">Toplantı duyurularına tarih eklersen genel bakışta "yaklaşan toplantı" olarak görünür.</p>
+                    </div>
+                    <button type="button" class="btn-primary" data-open="ann"><i class="fa-solid fa-plus"></i> Yeni Duyuru</button>
+                </div>
+                <div class="announcements-grid" id="announcementsList"></div>
+            </section>
         </div>
-    </div>
+    </main>
+</div>
 
-
-    <!-- 3. YENİ DUYURU EKLEME MODALI -->
-    <div class="modal-overlay" id="addAnnouncementModal">
-        <div class="modal-content portal-modal-box">
-            <div class="modal-header">
-                <h3><i class="fa-solid fa-bullhorn"></i> YENİ TAKIM DUYURUSU PAYLAŞ</h3>
-                <button type="button" class="close-modal-btn" data-close="addAnnouncementModal">&times;</button>
-            </div>
-            <form id="newAnnouncementForm" class="modal-form">
-                <div class="form-group">
-                    <label for="annTitle">DUYURU BAŞLIĞI <span class="req">*</span></label>
-                    <input type="text" id="annTitle" class="form-control" required placeholder="Örn: KTR Rapor Teslimi & Atölye Çalışma Saatleri">
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="annTag">KATEGORİ ETİKETİ <span class="req">*</span></label>
-                        <select id="annTag" class="form-control" required>
-                            <option value="ACİL">Acil & Kritik</option>
-                            <option value="TOPLANTI">Toplantı Duyurusu</option>
-                            <option value="GENEL" selected>Genel Bilgilendirme</option>
-                            <option value="ATÖLYE">Atölye & İmalat</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="annAuthor">YAYINLAYAN <span class="req">*</span></label>
-                        <input type="text" id="annAuthor" class="form-control" required value="Kaptan Eray">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="annContent">DUYURU METNİ <span class="req">*</span></label>
-                    <textarea id="annContent" class="form-control" required rows="4" placeholder="Takım arkadaşlarınıza duyurmak istediğiniz tüm detaylar..."></textarea>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="btn-secondary" data-close="addAnnouncementModal">İPTAL</button>
-                    <button type="submit" class="btn-primary">DUYURUYU YAYINLA <i class="fa-solid fa-paper-plane"></i></button>
-                </div>
-            </form>
+<!-- ============ MODALLAR ============ -->
+<div class="modal-overlay" id="taskModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="taskModalTitle"><i class="fa-solid fa-thumbtack"></i> YENİ GÖREV</h3>
+            <button type="button" class="close-modal-btn" data-close>&times;</button>
         </div>
+        <form id="taskForm" class="modal-form">
+            <input type="hidden" id="taskId">
+            <div class="form-group">
+                <label for="taskTitle">BAŞLIK <span class="req">*</span></label>
+                <input type="text" id="taskTitle" class="form-control" required maxlength="160">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="taskDept">DEPARTMAN <span class="req">*</span></label>
+                    <select id="taskDept" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="taskAssignee">ATANAN <span class="req">*</span></label>
+                    <select id="taskAssignee" class="form-control" required></select>
+                </div>
+            </div>
+            <div class="form-row three">
+                <div class="form-group">
+                    <label for="taskPriority">ÖNCELİK</label>
+                    <select id="taskPriority" class="form-control">
+                        <option value="Kritik">Kritik</option>
+                        <option value="Yüksek">Yüksek</option>
+                        <option value="Normal" selected>Normal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="taskStatus">DURUM</label>
+                    <select id="taskStatus" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                    <label for="taskDueDate">BİTİŞ TARİHİ</label>
+                    <input type="date" id="taskDueDate" class="form-control">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="taskDesc">AÇIKLAMA</label>
+                <textarea id="taskDesc" class="form-control" rows="4" maxlength="4000" placeholder="Kapsam, teslim kriteri, bağlantılar..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-danger-ghost" id="taskDeleteBtn" hidden><i class="fa-solid fa-trash-can"></i> Sil</button>
+                <span class="spacer"></span>
+                <button type="button" class="btn-secondary" data-close>İPTAL</button>
+                <button type="submit" class="btn-primary">KAYDET <i class="fa-solid fa-check"></i></button>
+            </div>
+        </form>
     </div>
+</div>
 
-    <!-- Bildirim Toast Bildirimi -->
-    <div class="toast-notification" id="toastNotification">
-        <i class="fa-solid fa-circle-check"></i>
-        <span id="toastMsg">İşlem başarıyla gerçekleştirildi.</span>
+<div class="modal-overlay" id="docModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-link"></i> DOKÜMAN EKLE</h3>
+            <button type="button" class="close-modal-btn" data-close>&times;</button>
+        </div>
+        <form id="docForm" class="modal-form">
+            <p class="modal-hint"><i class="fa-solid fa-circle-info"></i> Dosyanın kendisini Google Drive, OneDrive, GitHub veya Onshape'e yükle, paylaşım bağlantısını buraya ekle.</p>
+            <div class="form-group">
+                <label for="docLink">BAĞLANTI <span class="req">*</span></label>
+                <input type="url" id="docLink" class="form-control" required placeholder="https://">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="docTitle">BAŞLIK <span class="req">*</span></label>
+                    <input type="text" id="docTitle" class="form-control" required maxlength="200">
+                </div>
+                <div class="form-group">
+                    <label for="docCategory">KATEGORİ</label>
+                    <select id="docCategory" class="form-control"></select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="docNotes">AÇIKLAMA / REVİZYON NOTU</label>
+                <input type="text" id="docNotes" class="form-control" maxlength="500">
+            </div>
+            <div class="modal-actions">
+                <span class="spacer"></span>
+                <button type="button" class="btn-secondary" data-close>İPTAL</button>
+                <button type="submit" class="btn-primary">EKLE <i class="fa-solid fa-link"></i></button>
+            </div>
+        </form>
     </div>
+</div>
 
-    <script src="app.js?v=portal_v2"></script>
+<div class="modal-overlay" id="annModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-bullhorn"></i> YENİ DUYURU</h3>
+            <button type="button" class="close-modal-btn" data-close>&times;</button>
+        </div>
+        <form id="annForm" class="modal-form">
+            <div class="form-group">
+                <label for="annTitle">BAŞLIK <span class="req">*</span></label>
+                <input type="text" id="annTitle" class="form-control" required maxlength="200">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="annTag">ETİKET</label>
+                    <select id="annTag" class="form-control">
+                        <option value="GENEL">Genel</option>
+                        <option value="TOPLANTI">Toplantı</option>
+                        <option value="ACİL">Acil</option>
+                        <option value="ATÖLYE">Atölye</option>
+                    </select>
+                </div>
+                <div class="form-group" id="annMeetingWrap">
+                    <label for="annMeetingAt">TOPLANTI TARİHİ VE SAATİ</label>
+                    <input type="datetime-local" id="annMeetingAt" class="form-control">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="annLocation">YER / LİNK</label>
+                <input type="text" id="annLocation" class="form-control" maxlength="300" placeholder="Atölye, Discord, Meet linki...">
+            </div>
+            <div class="form-group">
+                <label for="annContent">METİN <span class="req">*</span></label>
+                <textarea id="annContent" class="form-control" required rows="5" maxlength="4000"></textarea>
+            </div>
+            <div class="modal-actions">
+                <span class="spacer"></span>
+                <button type="button" class="btn-secondary" data-close>İPTAL</button>
+                <button type="submit" class="btn-primary">YAYINLA <i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast-notification" id="toastNotification"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
+
+<script src="app.js?v=3"></script>
 </body>
 </html>
